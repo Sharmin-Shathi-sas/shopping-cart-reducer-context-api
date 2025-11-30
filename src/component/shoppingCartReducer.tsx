@@ -30,7 +30,7 @@ export const cartReducer = (state: CartItems[], action: Action): CartItems[] => 
     case "ADD_MORE": {
        return state.map((item) => {
         if(item.id === action.payload) {
-          const newQuantity = Math.max(item.count, item.quantity + 1);
+          const newQuantity = Math.max(item.quantity, item.quantity + 1);
           return { ...item, quantity: newQuantity};
         }
         else{
