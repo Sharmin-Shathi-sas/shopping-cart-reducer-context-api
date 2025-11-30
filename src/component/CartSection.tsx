@@ -6,6 +6,7 @@ export type CartItems = {
   price: number;
   image: string;
   quantity: number;
+  count: number
 };
 
 type Props = {

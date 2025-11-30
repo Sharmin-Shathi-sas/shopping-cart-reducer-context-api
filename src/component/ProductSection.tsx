@@ -13,7 +13,7 @@ export type Product = {
   totalPrice: number
 };
 
-type Props = {
+export type Props = {
     onAddCart: (product: Product) => void;
 }
 

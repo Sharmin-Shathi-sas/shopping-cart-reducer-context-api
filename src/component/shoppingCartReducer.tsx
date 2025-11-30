@@ -1,7 +1,7 @@
 import type { CartItems } from "./CartSection";
 import type { Product } from "./ProductSection";
 
-type Action =
+export type Action =
   | { type: "ADD_ITEM"; payload: Product }
   | { type: "ADD_MORE"; payload: number }
   | { type: "LESS"; payload: number }
@@ -20,6 +20,7 @@ export const cartReducer = (state: CartItems[], action: Action): CartItems[] => 
             title: action.payload.title,
             price: action.payload.price,
             image: action.payload.image,
+            count: action.payload.rating.count,
             quantity: 1,
           };
           return [...state, newItem];
@@ -27,13 +28,27 @@ export const cartReducer = (state: CartItems[], action: Action): CartItems[] => 
       }
     }
     case "ADD_MORE": {
-       return state.map((item) =>
-        item.id === action.payload ? { ...item, quantity: item.quantity + 1 } : item
+       return state.map((item) => {
+        if(item.id === action.payload) {
+          const newQuantity = Math.max(item.count, item.quantity + 1);
+          return { ...item, quantity: newQuantity};
+        }
+        else{
+          return item;
+        }
+       }  
       );
     }
     case "LESS": {
-       return state.map((item) =>
-        item.id === action.payload ? { ...item, quantity: item.quantity - 1 } : item
+       return state.map((item) => {
+        if(item.id === action.payload) {
+          const newQuantity = Math.max(1, item.quantity - 1);
+          return { ...item, quantity:newQuantity};
+        }
+        else{
+          return item;
+        }
+       }  
       );
     }
     case "DELETE": {
